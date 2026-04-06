@@ -2,15 +2,22 @@
 const route = useRoute()
 
 const sideNavItems = [
-  { label: 'Dashboard', to: '/' },
-  { label: 'Calendar Links', to: '/settings' },
-  { label: 'Integrations', to: '/settings' }
+  { label: '1. Landing & Login', to: '/landing-login' },
+  { label: '2. Dashboard', to: '/' },
+  { label: '3. Host Scheduling Setup', to: '/host-scheduling-setup' },
+  { label: '4. Guest Grid Selection', to: '/guest-booking-grid-selection' },
+  { label: '5. Guest Grid Selection V2', to: '/guest-booking-grid-selection-v2' },
+  { label: '6. Guest Calendar Sync', to: '/guest-booking-with-calendar-sync' },
+  { label: '7. Guest Calendar Sync V2', to: '/guest-booking-with-calendar-sync-v2' }
 ]
 
 const topNavItems = [
+  { label: 'All Frames', to: '/landing-login' },
   { label: 'Dashboard', to: '/' },
-  { label: 'Settings', to: '/settings' }
+  { label: 'Host Setup', to: '/host-scheduling-setup' }
 ]
+
+const isActive = (to: string) => route.path === to
 </script>
 
 <template>
@@ -22,7 +29,7 @@ const topNavItems = [
           v-for="item in topNavItems"
           :key="item.label"
           :to="item.to"
-          :class="{ active: route.path === item.to }"
+          :class="{ active: isActive(item.to) }"
         >
           {{ item.label }}
         </NuxtLink>
@@ -42,7 +49,7 @@ const topNavItems = [
             v-for="item in sideNavItems"
             :key="item.label"
             :to="item.to"
-            :class="{ active: route.path === item.to }"
+            :class="{ active: isActive(item.to) }"
           >
             {{ item.label }}
           </NuxtLink>
