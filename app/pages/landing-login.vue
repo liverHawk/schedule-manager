@@ -6,8 +6,8 @@
         <h2>Architect your time with ethereal precision.</h2>
         <p class="lead">AI scheduling for design studios that need deep-focus calendars and clean booking flows.</p>
         <div class="hero-actions">
-          <button type="button" class="primary-btn">Continue with Google</button>
-          <button type="button" class="ghost-btn">Continue with Microsoft</button>
+          <a class="primary-btn" href="/api/auth?provider=google">Continue with Google</a>
+          <button type="button" class="ghost-btn" disabled title="Coming soon">Continue with Microsoft</button>
         </div>
       </div>
       <div class="hero-preview">
