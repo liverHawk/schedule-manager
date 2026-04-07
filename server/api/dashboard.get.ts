@@ -50,6 +50,7 @@ export default defineEventHandler(async (event) => {
         id: et.id,
         name: et.name,
         slug: et.slug,
+        publicPath: `/book/${et.slug}`,
         durationMin: et.durationMin,
         status: et.status,
         bookings: et._count.bookings,

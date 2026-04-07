@@ -13,6 +13,7 @@ export interface ScheduleLink {
   id: EventTypeModel['id']
   name: EventTypeModel['name']
   slug: EventTypeModel['slug']
+  publicPath: string
   durationMin: EventTypeModel['durationMin']
   status: EventTypeModel['status']
   bookings: number

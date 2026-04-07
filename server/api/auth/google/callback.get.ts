@@ -69,6 +69,10 @@ export default defineEventHandler(async (event) => {
         }
     )
     event.context.user = user;
+    const returnTo = getCookie(event, 'oauth_return_to');
+    deleteCookie(event, 'oauth_return_to');
+    const redirectPath =
+        returnTo && returnTo.startsWith('/') ? returnTo : '/';
 
-    return sendRedirect(event, '/');
+    return sendRedirect(event, redirectPath);
 })
