@@ -38,7 +38,7 @@ defineProps<{
             <p class="table-title">{{ link.name }}</p>
             <small>{{ link.slug }}</small>
           </td>
-          <td>{{ link.duration }}</td>
+          <td>{{ link.durationMin }} mins</td>
           <td>
             <span class="badge" :class="link.status === 'ACTIVE' ? 'active' : 'paused'">
               {{ link.status }}
