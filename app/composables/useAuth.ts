@@ -1,0 +1,26 @@
+export const useAuth = () => {
+    const user = useState<any>('auth.user', () => null);
+
+    const fetchUser = async () => {
+        try {
+            user.value = await $fetch('/api/auth/me');
+        } catch {
+            user.value = null;
+        }
+    }
+
+    const logout = async () => {
+        await $fetch('/api/auth/logout', { method: 'POST' });
+        user.value = null;
+        await navigateTo('/login');
+    }
+
+    const loggedIn = computed(() => !!user.value)
+
+    return {
+        user,
+        loggedIn,
+        fetchUser,
+        logout
+    }
+}

@@ -68,6 +68,7 @@ export default defineEventHandler(async (event) => {
             path: '/',
         }
     )
+    event.context.user = user;
 
     return sendRedirect(event, '/');
 })
