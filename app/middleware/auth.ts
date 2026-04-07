@@ -6,6 +6,6 @@ export default defineNuxtRouteMiddleware(async () => {
     await fetchUser();
 
     if (!loggedIn.value) {
-        return navigateTo('/login');
+        return navigateTo('/');
     }
 })

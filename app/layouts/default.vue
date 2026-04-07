@@ -55,7 +55,7 @@ const isActive = (to: string) => route.path === to
           </NuxtLink>
         </nav>
 
-        <button class="create-link-btn" type="button">Create Link</button>
+        <NuxtLink class="create-link-btn" to="/host/scheduling/setup">Create Link</NuxtLink>
       </aside>
 
       <main class="content">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ScheduleLink } from '~/composables/useDashboardData'
+import type { ScheduleLink } from '@/types/dashboard'
 
 defineProps<{
   links: ScheduleLink[]
@@ -11,7 +11,7 @@ defineProps<{
   <section class="card section-card">
     <header class="section-head">
       <h2>Scheduling Links</h2>
-      <NuxtLink to="/settings">View all links</NuxtLink>
+      <NuxtLink to="/host/scheduling/setup">Create new link</NuxtLink>
     </header>
 
     <div v-if="isLoading" class="placeholder-stack">
