@@ -1,4 +1,6 @@
-export default defineEventHandler(async (event): Promise<{ ok: boolean, user: any }> => {
+import { upsertUserAndCreateSession } from "~~/server/utils/auth";
+
+export default defineEventHandler(async (event) => {
     const { code, state, error } = getQuery(event);
 
     if (error) {
@@ -45,11 +47,27 @@ export default defineEventHandler(async (event): Promise<{ ok: boolean, user: an
         }
     );
 
-    console.log('tokens', tokens);
-    console.log('user', user);
+    const rawToken = await upsertUserAndCreateSession({
+        googleUser: user,
+        tokens,
+        meta: {
+            ipAddress: getRequestIP(event),
+            userAgent: getRequestHeader(event, 'user-agent'),
+        }
+    });
 
-    return {
-        ok: true,
-        user
-    }
+    setCookie(
+        event,
+        'session_token',
+        rawToken,
+        {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            maxAge: 60 * 60 * 24 * 30, // 30 days
+            path: '/',
+        }
+    )
+
+    return sendRedirect(event, '/');
 })

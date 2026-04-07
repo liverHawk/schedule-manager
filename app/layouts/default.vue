@@ -2,19 +2,19 @@
 const route = useRoute()
 
 const sideNavItems = [
-  { label: '1. Landing & Login', to: '/landing-login' },
-  { label: '2. Dashboard', to: '/' },
-  { label: '3. Host Scheduling Setup', to: '/host-scheduling-setup' },
-  { label: '4. Guest Grid Selection', to: '/guest-booking-grid-selection' },
-  { label: '5. Guest Grid Selection V2', to: '/guest-booking-grid-selection-v2' },
-  { label: '6. Guest Calendar Sync', to: '/guest-booking-with-calendar-sync' },
-  { label: '7. Guest Calendar Sync V2', to: '/guest-booking-with-calendar-sync-v2' }
+  { label: '1. Landing & Login', to: '/tmp/landing-login' },
+  { label: '2. Dashboard', to: '/tmp/' },
+  { label: '3. Host Scheduling Setup', to: '/tmp/host-scheduling-setup' },
+  { label: '4. Guest Grid Selection', to: '/tmp/guest-booking-grid-selection' },
+  { label: '5. Guest Grid Selection V2', to: '/tmp/guest-booking-grid-selection-v2' },
+  { label: '6. Guest Calendar Sync', to: '/tmp/guest-booking-with-calendar-sync' },
+  { label: '7. Guest Calendar Sync V2', to: '/tmp/guest-booking-with-calendar-sync-v2' }
 ]
 
 const topNavItems = [
-  { label: 'All Frames', to: '/landing-login' },
-  { label: 'Dashboard', to: '/' },
-  { label: 'Host Setup', to: '/host-scheduling-setup' }
+  { label: 'All Frames', to: '/tmp/landing-login' },
+  { label: 'Dashboard', to: '/tmp/' },
+  { label: 'Host Setup', to: '/tmp/host-scheduling-setup' }
 ]
 
 const isActive = (to: string) => route.path === to
