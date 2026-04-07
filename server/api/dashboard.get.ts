@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
     }
     const hostId = user.id;
 
-    const [eventTypes, recentBookingRaw, activeBookingsCount, liveLinksCount] = 
+    const [eventTypes, submittedSchedulesRaw, activeBookingsCount, liveLinksCount] = 
       await Promise.all([
         prisma.eventType.findMany({
             where: { hostId },
@@ -30,12 +30,19 @@ export default defineEventHandler(async (event) => {
         prisma.booking.findMany({
             where: { hostId },
             orderBy: { startAt: 'desc' },
-            take: 5,
+            take: 100,
             select: {
                 id: true,
                 guestName: true,
+                guestEmail: true,
                 startAt: true,
-
+                status: true,
+                eventType: {
+                    select: {
+                        name: true,
+                        slug: true,
+                    }
+                }
             }
         }),
         prisma.booking.count({
@@ -56,9 +63,13 @@ export default defineEventHandler(async (event) => {
         bookings: et._count.bookings,
       }))
 
-      const recentBookings = recentBookingRaw.map((b) => ({
+      const recentBookings = submittedSchedulesRaw.map((b) => ({
         id: b.id,
         guestName: b.guestName,
+        guestEmail: b.guestEmail,
+        eventTypeName: b.eventType.name,
+        eventTypeSlug: b.eventType.slug,
+        status: b.status,
         startAt: b.startAt.toISOString(),
       }))
 

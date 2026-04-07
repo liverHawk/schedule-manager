@@ -22,6 +22,10 @@ export interface ScheduleLink {
 export interface BookingItem {
   id: string
   guestName: string
+  guestEmail: string
+  eventTypeName: string
+  eventTypeSlug: string
+  status: string
   startAt: string // APIがISO文字列で返すため
 }
 
