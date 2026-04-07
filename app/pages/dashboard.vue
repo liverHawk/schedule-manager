@@ -1,4 +1,7 @@
 <script setup lang="ts">
+definePageMeta({
+    middleware: 'auth',
+});
 import { useDashboardData } from '@/composables/useDashboardData';
 
 const { data, isLoading } = useDashboardData('ready');

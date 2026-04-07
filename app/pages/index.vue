@@ -14,6 +14,7 @@ onMounted(async () => {
         <div v-if="loggedIn">
             <p>Welcome, {{ user.name }}</p>
             <button @click="logout">Logout</button>
+            <NuxtLink to="/dashboard">Dashboard</NuxtLink>
         </div>
         <div v-else>
             <p>Please login to continue</p>
